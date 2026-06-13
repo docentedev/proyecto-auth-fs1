@@ -1,0 +1,52 @@
+@baseUrl = http://localhost:7779
+@token = exJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMUBtYWlsLmNsIiwiaWF0IjoxNzgxMzc2MTQ0LCJleHAiOjE3ODE0NjI1NDR9.OTZJEaPm4Vx-mCqHtEl1QDAq0VPzMMleqSHGerXhjNw
+
+### Login (publico)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "user1@mail.cl",
+  "password": "abcd.1234"
+}
+
+### Register (publico)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "email": "nuevo_user2@mail.cl",
+  "password": "abcd.1234"
+}
+
+### Listar productos (protegido)
+GET {{baseUrl}}/products
+Authorization: Bearer {{token}}
+
+### Crear producto (protegido)
+POST {{baseUrl}}/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Cuaderno",
+  "price": 3990
+}
+
+### Obtener producto por id (protegido)
+GET {{baseUrl}}/products/1
+Authorization: Bearer {{token}}
+
+### Actualizar producto por id (protegido)
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Cuaderno A4",
+  "price": 4290
+}
+
+### Eliminar producto por id (protegido)
+DELETE {{baseUrl}}/products/1
+Authorization: Bearer {{token}}

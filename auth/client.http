@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:7776
+
+### Login usuario semilla
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "user1@mail.cl",
+  "password": "abcd.1234"
+}
